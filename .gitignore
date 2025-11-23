@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build
+.next/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System files
+.DS_Storegit add .
+
+Thumbs.db

@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next {
+  height: 100%;
+}
+
+/* shimmer for progressive loading */
+.shimmer { background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+@keyframes shimmer { from { background-position: -100% 0 } to { background-position: 100% 0 } }
+
+/* page background gradient (Pulse-like) */
+body {
+  background: linear-gradient(180deg, #0D0D10 0%, #090909 100%);
+  color: #E6E6E9; /* softer white */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* global container maximum for nicer wide layouts */
+.app-container { max-width: 1400px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem }
+
+/* flash animation for price changes */
+@keyframes flash {
+  0% { opacity: 1; transform: translateY(0); }
+  25% { opacity: 0.6; transform: translateY(-1px); }
+  50% { opacity: 0.4; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-flash {
+  animation: flash 0.9s ease-in-out;
+}
+
+/* live pulse dot */
+.live-dot {
+  width: 8px; height: 8px; border-radius: 9999px; background: linear-gradient(90deg,#34D399,#06B6D4);
+  box-shadow: 0 0 8px rgba(52,211,153,0.25);
+}
+
+/* reduce layout shifts */
+table { border-collapse: collapse; }
+
+/* Table header styling */
+thead th {
+  background: rgba(17,17,20,0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* Row hover and focus */
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+tbody tr:active { transform: translateY(0); }
+
+/* Buy button */
+.btn-buy {
+  background: linear-gradient(90deg,#10B981,#06B6D4);
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(6,182,212,0.08);
+}
+.btn-buy:hover { transform: translateY(-1px); }
+
+/* Filter popup */
+.filter-popup { min-width: 320px; max-width: 420px; }
+
+/* Footer tweaks */
+footer a { color: #9CA3AF }
+footer a:hover { color: #E5E7EB }
+
+/* Glassmorphic KPI card */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* Sticky bottom footer bar */
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #07070a;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  align-items: center;
+  z-index: 60;
+}
+.app-footer .container { max-width: 1400px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; display:flex; align-items:center; justify-content:space-between }
+.footer-item { color: #9CA3AF; font-size: 0.875rem; display:flex; align-items:center; gap:0.5rem }
+.footer-item.active { color: #FFFFFF; font-weight:600 }
+
+/* toast */
+.toast {
+  background: rgba(17,17,20,0.9);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+/* price flash */
+@keyframes priceUp { 0% { background: rgba(16,185,129,0.2); } 100% { background: transparent; } }
+@keyframes priceDown { 0% { background: rgba(239,68,68,0.18); } 100% { background: transparent; } }
+.price-up { animation: priceUp 0.9s ease-in-out; }
+.price-down { animation: priceDown 0.9s ease-in-out; }
+
+/* Tabs polish */
+.tabs-button { padding: 0.6rem 1.25rem; border-radius: 0.6rem; }
+.tabs-button.active { background: rgba(124,58,237,0.16); border-bottom: 2px solid rgba(124,58,237,0.9) }
+
+/* Ensure main content doesn't hide behind footer */
+.content-with-footer { padding-bottom: 5.5rem }
+
